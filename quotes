@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Leadership Inspiration Quotes</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 50px; text-align: center; background: #f0f4f8; }
+    .quote { font-size: 24px; font-style: italic; margin-bottom: 20px; color: #2c3e50; }
+    .author { font-size: 20px; color: #7f8c8d; margin-bottom: 30px; }
+    button {
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1c5980;
+    }
+  </style>
+</head>
+<body>
+  <div class="quote" id="quote"></div>
+  <div class="author" id="author"></div>
+  <button id="newQuoteBtn">New Quote</button>
+
+  <script>
+    const quotes = [
+      { text: "Leadership is not about being in charge. It is about taking care of those in your charge.", author: "Simon Sinek" },
+      { text: "The greatest leader is not necessarily the one who does the greatest things. He is the one that gets people to do the greatest things.", author: "Ronald Reagan" },
+      { text: "You don't have to hold a position to be a leader. Leadership is about action, not a title.", author: "Unknown" },
+      { text: "Do not follow where the path may lead. Go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson" },
+      { text: "The function of leadership is to produce more leaders, not more followers.", author: "Ralph Nader" },
+      { text: "Live each day as if your leadership is shaping the future.", author: "Keira O’Brien" },
+      { text: "A leader is one who knows the way, goes the way, and shows the way.", author: "John C. Maxwell" },
+      { text: "Leadership is about making others better as a result of your presence.", author: "Sheryl Sandberg" },
+      { text: "Your daily actions can inspire greatness in others. Lead with purpose every day.", author: "Unknown" },
+      { text: "True leadership is empowering others to be their best selves every single day.", author: "Unknown" }
+    ];
+
+    const quoteEl = document.getElementById('quote');
+    const authorEl = document.getElementById('author');
+    const btn = document.getElementById('newQuoteBtn');
+
+    function displayRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const randomQuote = quotes[randomIndex];
+      quoteEl.textContent = `"${randomQuote.text}"`;
+      authorEl.textContent = `- ${randomQuote.author}`;
+    }
+
+    // Display a quote when the page loads
+    displayRandomQuote();
+
+    // Display a new quote when button is clicked
+    btn.addEventListener('click', displayRandomQuote);
+  </script>
+</body>
+</html>
